@@ -1,0 +1,14 @@
+{
+  "name": "salybrasa-piloto-server",
+  "version": "1.0.0",
+  "description": "Servidor del piloto: web, agente de reservas y panel",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "private": true
+}

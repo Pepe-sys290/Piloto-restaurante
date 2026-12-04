@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sal y Brasa · Restaurante mediterráneo de autor en Valencia</title>
-<meta name="description" content="Sal y Brasa: cocina mediterránea de autor al fuego en el centro de Valencia. Arroces de leña, producto de temporada y carta de vinos. Reserva por WhatsApp.">
+<meta name="title-en" content="Sal y Brasa · Contemporary Mediterranean restaurant in Valencia">
+<meta name="description" content="Sal y Brasa: cocina mediterránea de autor al fuego en el centro de Valencia. Arroces de leña, producto de temporada y carta de vinos. Reserva online al momento.">
 <link rel="canonical" href="https://www.salybrasa.example/">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="Sal y Brasa · Cocina mediterránea de autor en Valencia">
-<meta property="og:description" content="Arroces de leña, producto de temporada y brasa. Reserva por WhatsApp.">
+<meta property="og:description" content="Arroces de leña, producto de temporada y brasa. Reserva online al momento.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=75&w=1200">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1714">
@@ -27,14 +28,14 @@
     <a class="brand" href="#top" aria-label="Sal y Brasa"><span class="brand-mark">S</span><span>Sal y Brasa</span></a>
     <nav id="menuNav" aria-label="Principal">
       <a href="#historia" data-en="Story">Historia</a>
-      <a href="#carta" data-en="Menu">Carta</a>
+      <a href="carta.html" data-en="Menu">Carta</a>
       <a href="#equipo" data-en="Team">Equipo</a>
       <a href="#galeria" data-en="Gallery">Galería</a>
       <a href="#contacto" data-en="Contact">Contacto</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">EN</button>
-      <a class="btn btn-wa btn-sm js-wa" href="#reservas"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.2 17.7L1 23l5.4-1.4A11.9 11.9 0 0 0 12 23h0a11.8 11.8 0 0 0 8.5-19.5zM12 21a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.2.8.9-3.1-.2-.4A9.8 9.8 0 1 1 12 21zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.800 3.800 0 0 0-1.200 2.800 6.600 6.600 0 0 0 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 3.900.8.600-.1 1.800-.7 2-1.500s.3-1.300.2-1.500-.3-.2-.6-.4z"/></svg><span data-en="Book">Reservar</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-sm js-book" href="#reservas"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-en="Book">Reservar</span></a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
     </div>
   </div>
@@ -49,8 +50,8 @@
     <h1 id="h1" data-en="Fire, salt and the Mediterranean on one table">Fuego, sal y Mediterráneo en una misma mesa</h1>
     <p class="lead" data-en="Contemporary Mediterranean cuisine cooked over charcoal, with market produce and wood-fired rice.">Cocina mediterránea de autor al fuego, con producto de mercado y arroces de leña.</p>
     <div class="cta-row">
-      <a class="btn btn-wa js-wa" href="#reservas" data-en="Book a table on WhatsApp">Reservar por WhatsApp</a>
-      <a class="btn btn-ghost" href="#carta" data-en="View menu">Ver carta</a>
+      <a class="btn js-book" href="#reservas" data-en="Book a table">Reservar mesa</a>
+      <a class="btn btn-ghost" href="carta.html" data-en="View menu">Ver carta</a>
     </div>
     <p class="open-now" id="openNow" aria-live="polite"></p>
   </div>
@@ -83,23 +84,20 @@
 </section>
 
 <section id="carta" class="section section-alt">
-  <div class="wrap">
-    <p class="eyebrow center" data-en="Our menu">Nuestra carta</p>
-    <h2 class="center" data-en="Dishes, prices and allergens">Platos, precios y alérgenos</h2>
-    <div class="menu-tools">
-      <div class="tabs" id="menuTabs" role="tablist" aria-label="Categorías"></div>
-      <div class="filters">
-        <label class="search"><span class="sr" data-en="Search dishes">Buscar platos</span><input id="menuSearch" type="search" placeholder="Buscar plato…" data-en-ph="Search dish…"></label>
-        <div class="chips" id="dietChips" role="group" aria-label="Dieta"></div>
-        <details class="allergen-filter">
-          <summary data-en="Exclude allergens">Excluir alérgenos</summary>
-          <div class="chips" id="allergenChips"></div>
-        </details>
+  <div class="wrap carta-teaser">
+    <div class="teaser-text">
+      <p class="eyebrow" data-en="Our menu">Nuestra carta</p>
+      <h2 data-en="Slow fire, local produce">Fuego lento, producto de aquí</h2>
+      <p data-en="Wood-fired rice, fish from the Grau market, meats aged in-house and desserts made every morning. A menu that changes with the seasons, with every allergen clearly marked.">Arroces de leña, pescado de la lonja del Grau, carnes maduradas en casa y postres hechos cada mañana. Una carta que cambia con la temporada y con todos los alérgenos señalizados.</p>
+      <ul class="teaser-stats" id="teaserStats"></ul>
+      <h3 class="teaser-h" data-en="House favourites">Recomendados de la casa</h3>
+      <div class="teaser-dishes" id="teaserDishes"></div>
+      <div class="cta-row">
+        <a class="btn" href="carta.html" data-en="View full menu">Ver carta completa</a>
+        <a class="btn btn-ghost" href="carta.html?imprimir=1" data-en="Download PDF">Descargar PDF</a>
       </div>
     </div>
-    <div id="menuList" class="menu-list" aria-live="polite"></div>
-    <p class="note" data-en="Prices include VAT. If you have an allergy or intolerance, tell our staff. Menu allergen data are indicative: the kitchen handles all 14 EU allergens.">Precios con IVA incluido. Si tienes alguna alergia o intolerancia, díselo a nuestro equipo. La información de alérgenos es orientativa: en cocina se manipulan los 14 alérgenos de declaración obligatoria.</p>
-    <p class="center"><button class="btn btn-ghost" type="button" id="printMenu" data-en="Download / print menu (PDF)">Descargar / imprimir carta (PDF)</button></p>
+    <div class="teaser-photos" id="teaserPhotos" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -124,29 +122,27 @@
   <div class="wrap reserve-grid">
     <div>
       <p class="eyebrow" data-en="Reservations">Reservas</p>
-      <h2 data-en="Book in 30 seconds on WhatsApp">Reserva en 30 segundos por WhatsApp</h2>
-      <p data-en="Our WhatsApp assistant answers instantly, checks availability and confirms your table. Fill in the details and we'll open WhatsApp with the message ready to send.">Nuestro asistente de WhatsApp responde al instante, comprueba disponibilidad y te confirma la mesa. Rellena los datos y abriremos WhatsApp con el mensaje ya redactado.</p>
-      <a class="btn btn-wa btn-lg js-wa-direct" href="#" data-en="Open WhatsApp">Abrir WhatsApp</a>
+      <h2 data-en="Book in 30 seconds with our assistant">Reserva en 30 segundos con nuestro asistente</h2>
+      <p data-en="Write as you would on WhatsApp: our assistant checks real-time availability, confirms your table instantly and notes any allergies or special requests. You can also change or cancel your booking here.">Escribe como lo harías por WhatsApp: el asistente comprueba la disponibilidad real, te confirma la mesa al momento y apunta alergias o peticiones especiales. También puedes cambiar o cancelar tu reserva.</p>
+      <p class="small"><span data-en="Prefer WhatsApp?">¿Prefieres WhatsApp?</span> <a class="js-wa-direct" href="#" data-en="Write to us">Escríbenos</a></p>
       <p class="small"><span data-en="Prefer calling?">¿Prefieres llamar?</span> <a class="js-tel" href="tel:+34960000000">960 00 00 00</a></p>
-      <p class="small" data-en="Groups of 8 or more: please write or call us at least 3 days ahead.">Grupos de 8 o más personas: escríbenos o llámanos con 3 días de antelación.</p>
+      <p class="small" data-en="Groups of more than 8 or private events: tell the assistant and we'll call you to confirm.">Grupos de más de 8 personas o eventos: cuéntaselo al asistente y te llamamos para confirmarlo.</p>
     </div>
-    <form id="resForm" class="card" novalidate>
-      <div class="row2">
-        <label><span data-en="Date">Fecha</span><input type="date" name="date" required></label>
-        <label><span data-en="Time">Hora</span>
-          <select name="time" required><option value="" data-en="Choose…">Elige…</option>
-          <option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option>
-          <option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+    <div class="chat card" id="chat" aria-label="Asistente de reservas">
+      <div class="chat-head">
+        <span class="chat-av" aria-hidden="true">S</span>
+        <div><strong>Sal y Brasa</strong><span class="chat-status" data-en="Booking assistant · online">Asistente de reservas · en línea</span></div>
+        <button type="button" class="chat-reset" id="chatReset" title="Empezar de nuevo" aria-label="Empezar de nuevo">↺</button>
       </div>
-      <div class="row2">
-        <label><span data-en="Guests">Comensales</span><input type="number" name="guests" min="1" max="20" value="2" required></label>
-        <label><span data-en="Name">Nombre</span><input type="text" name="name" autocomplete="name" required></label>
-      </div>
-      <label><span data-en="Allergies or comments (optional)">Alergias o comentarios (opcional)</span><textarea name="notes" rows="2"></textarea></label>
-      <p class="form-err" id="formErr" role="alert" hidden></p>
-      <button class="btn btn-wa btn-block" type="submit" data-en="Send request on WhatsApp">Enviar solicitud por WhatsApp</button>
-      <p class="small" data-en="Nothing is sent from this website: the data only goes into your WhatsApp message.">Esta web no envía nada a ningún servidor: los datos solo pasan a tu mensaje de WhatsApp.</p>
-    </form>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="chat-quick" id="chatQuick"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <label class="sr" for="chatInput" data-en="Message">Mensaje</label>
+        <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" data-en-ph2="Type a message…"></textarea>
+        <button type="submit" class="chat-send" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+      </form>
+      <p class="chat-legal"><span data-en="Your details are only used to manage your booking.">Tus datos solo se usan para gestionar tu reserva.</span> <a href="privacidad.html" data-en="Privacy">Privacidad</a></p>
+    </div>
   </div>
 </section>
 
@@ -170,7 +166,7 @@
     <div class="card newsletter">
       <h3 data-en="Follow us">Síguenos</h3>
       <p data-en="New seasonal dishes and special nights, first on social media.">Nuevos platos de temporada y noches especiales, primero en redes sociales.</p>
-      <div class="socials" id="socials"></div>
+      <div class="socials js-socials"></div>
     </div>
   </div>
 </section>
@@ -210,16 +206,16 @@
     <div><a class="brand" href="#top"><span class="brand-mark">S</span><span>Sal y Brasa</span></a>
       <p class="small" data-en="Contemporary Mediterranean cuisine in Valencia.">Cocina mediterránea de autor en Valencia.</p></div>
     <div><strong data-en="Sitemap">Mapa del sitio</strong>
-      <a href="#carta" data-en="Menu">Carta</a><a href="#equipo" data-en="Team">Equipo</a><a href="#reservas" data-en="Reservations">Reservas</a><a href="#contacto" data-en="Contact">Contacto</a></div>
+      <a href="carta.html" data-en="Menu">Carta</a><a href="#equipo" data-en="Team">Equipo</a><a href="#reservas" data-en="Reservations">Reservas</a><a href="#contacto" data-en="Contact">Contacto</a></div>
     <div><strong data-en="Legal">Legal</strong>
       <a href="aviso-legal.html" data-en="Legal notice">Aviso legal</a><a href="privacidad.html" data-en="Privacy policy">Política de privacidad</a><a href="cookies.html" data-en="Cookie policy">Política de cookies</a>
       <a href="#" id="cookieSettings" data-en="Cookie settings">Configurar cookies</a></div>
-    <div><strong data-en="Follow us">Síguenos</strong><div class="socials" id="socialsFoot"></div></div>
+    <div><strong data-en="Follow us">Síguenos</strong><div class="socials js-socials"></div></div>
   </div>
-  <p class="copy small">© <span id="year"></span> Sal y Brasa · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
+  <p class="copy small">© <span class="js-year"></span> Sal y Brasa · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
 </footer>
 
-<a class="wa-float js-wa" href="#reservas" aria-label="Reservar por WhatsApp" data-en-label="Book on WhatsApp"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.2 17.7L1 23l5.4-1.4A11.9 11.9 0 0 0 12 23h0a11.8 11.8 0 0 0 8.5-19.5zM12 21a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.2.8.9-3.1-.2-.4A9.8 9.8 0 1 1 12 21zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.800 3.800 0 0 0-1.200 2.800 6.600 6.600 0 0 0 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 3.900.8.600-.1 1.800-.7 2-1.500s.3-1.300.2-1.500-.3-.2-.6-.4z"/></svg></a>
+<a class="chat-float js-book" href="#reservas" aria-label="Reservar mesa" data-en-label="Book a table"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></a>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galería"><button type="button" id="lbClose" aria-label="Cerrar">×</button><img alt=""></div>
 
@@ -231,6 +227,8 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>
