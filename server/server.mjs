@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import * as S from "./store.mjs";
 import { chat, PROVIDER, AGENT_LABEL } from "./agent.mjs";
 import { whatsappRoute, whatsappEnabled } from "./whatsapp.mjs";
+import { vozRoute, vozEnabled } from "./voz.mjs";
 
 const PORT = +process.env.PORT || 5173;
 const PIN = process.env.PANEL_PIN || "1234";
@@ -195,6 +196,7 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   try {
     if (await whatsappRoute(req, res, url)) return;
+    if (await vozRoute(req, res, url)) return;
     if (url.pathname.startsWith("/api/")) return await api(req, res, url);
     serveStatic(req, res, url);
   } catch (e) {
@@ -204,6 +206,7 @@ http.createServer(async (req, res) => {
 }).listen(PORT, () => {
   console.log(`Sal y Brasa · piloto en http://localhost:${PORT}  (panel: http://localhost:${PORT}/panel, PIN ${PIN === "1234" ? "1234 (cámbialo con PANEL_PIN)" : "configurado"})`);
   console.log("Agente: " + AGENT_LABEL);
+  console.log("Teléfono (ElevenLabs): " + (vozEnabled() ? "herramientas activas en /api/voz/*" : "desactivado (falta VOICE_TOOLS_KEY en .env)"));
   console.log("WhatsApp: " + (whatsappEnabled() ? "activo (webhook en /webhook/whatsapp)" : "desactivado (faltan WHATSAPP_* en .env)"));
   const hasKey = PROVIDER === "gemini" ? process.env.GEMINI_API_KEY : process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;
   if (!hasKey) console.log("Aviso: sin clave de IA en server/.env el chat no responderá (el panel sí funciona). Mira server/.env.example.");
