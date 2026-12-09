@@ -122,11 +122,16 @@
   <div class="wrap reserve-grid">
     <div>
       <p class="eyebrow" data-en="Reservations">Reservas</p>
-      <h2 data-en="Book in 30 seconds with our assistant">Reserva en 30 segundos con nuestro asistente</h2>
-      <p data-en="Write as you would on WhatsApp: our assistant checks real-time availability, confirms your table instantly and notes any allergies or special requests. You can also change or cancel your booking here.">Escribe como lo harías por WhatsApp: el asistente comprueba la disponibilidad real, te confirma la mesa al momento y apunta alergias o peticiones especiales. También puedes cambiar o cancelar tu reserva.</p>
+      <h2 data-en="Book your table in 30 seconds">Reserva tu mesa en 30 segundos</h2>
+      <p data-en="Chat with our assistant as you would on WhatsApp, or fill in the form if you prefer. Either way you see real-time availability and your table is confirmed instantly. The assistant can also change or cancel your booking.">Habla con nuestro asistente como lo harías por WhatsApp o, si lo prefieres, rellena el formulario. En los dos casos ves la disponibilidad real y la mesa queda confirmada al momento. Con el asistente también puedes cambiar o cancelar tu reserva.</p>
       <p class="small"><span data-en="Prefer WhatsApp?">¿Prefieres WhatsApp?</span> <a class="js-wa-direct" href="#" data-en="Write to us">Escríbenos</a></p>
       <p class="small"><span data-en="Prefer calling?">¿Prefieres llamar?</span> <a class="js-tel" href="tel:+34960000000">960 00 00 00</a></p>
-      <p class="small" data-en="Groups of more than 8 or private events: tell the assistant and we'll call you to confirm.">Grupos de más de 8 personas o eventos: cuéntaselo al asistente y te llamamos para confirmarlo.</p>
+      <p class="small" data-en="Groups of more than 8 or private events: tell the assistant or choose &quot;More than 8&quot; in the form and we'll call you to confirm.">Grupos de más de 8 personas o eventos: cuéntaselo al asistente o elige «Más de 8» en el formulario y te llamamos para confirmarlo.</p>
+    </div>
+    <div class="res-box">
+    <div class="res-switch" role="tablist" aria-label="Forma de reservar" data-en-label="How to book">
+      <button type="button" role="tab" aria-selected="true" data-mode="chat"><span aria-hidden="true">💬</span> <span data-en="Assistant">Asistente</span></button>
+      <button type="button" role="tab" aria-selected="false" data-mode="form"><span aria-hidden="true">📝</span> <span data-en="Form">Formulario</span></button>
     </div>
     <div class="chat card" id="chat" aria-label="Asistente de reservas">
       <div class="chat-head">
@@ -142,6 +147,40 @@
         <button type="submit" class="chat-send" aria-label="Enviar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
       </form>
       <p class="chat-legal"><span data-en="Your details are only used to manage your booking.">Tus datos solo se usan para gestionar tu reserva.</span> <a href="privacidad.html" data-en="Privacy">Privacidad</a></p>
+    </div>
+
+    <form class="card res-form" id="resForm" novalidate hidden>
+      <div id="resFields">
+        <h3 class="rf-title" data-en="Book your table">Reserva tu mesa</h3>
+        <div class="rf-row3">
+          <label><span data-en="Date">Fecha</span><input type="date" name="fecha" required></label>
+          <label><span data-en="Guests">Personas</span>
+            <select name="comensales">
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              <option value="mas" data-en="More than 8">Más de 8</option>
+            </select></label>
+          <label><span data-en="Area">Zona</span>
+            <select name="zona"><option value="" data-en="No preference">Indiferente</option><option value="Interior" data-en="Indoors">Interior</option><option value="Terraza" data-en="Terrace">Terraza</option></select></label>
+        </div>
+        <label class="rf-group" hidden><span data-en="How many guests?">¿Cuántas personas seréis?</span><input type="number" name="grupo" min="9" max="200" value="10"></label>
+        <p class="rf-note rf-group-note" hidden data-en="For groups of more than 8 we'll call you to confirm the booking and the menu.">Para grupos de más de 8 te llamaremos para confirmar la reserva y el menú.</p>
+        <div class="rf-slots-wrap">
+          <span class="rf-label" data-en="Time">Hora</span>
+          <div id="rfSlots" class="rf-slots" aria-live="polite"></div>
+        </div>
+        <div class="rf-row2">
+          <label><span data-en="Name and surname">Nombre y apellido(s)</span><input name="nombre" autocomplete="name" maxlength="80" required></label>
+          <label><span data-en="Phone">Teléfono</span><input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label>
+        </div>
+        <label><span data-en="Allergies or special requests (optional)">Alergias o peticiones especiales (opcional)</span><textarea name="observaciones" rows="2" maxlength="500"></textarea></label>
+        <input class="rf-hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="rf-check"><input type="checkbox" name="privacidad" required> <span><span data-en="I accept the">Acepto la</span> <a href="privacidad.html" target="_blank" rel="noopener" data-en="privacy policy">política de privacidad</a></span></label>
+        <p class="form-err" id="rfErr" role="alert" hidden></p>
+        <button class="btn btn-block" type="submit" id="rfSubmit" data-en="Confirm booking">Confirmar reserva</button>
+      </div>
+      <div id="rfDone" class="rf-done" hidden></div>
+    </form>
     </div>
   </div>
 </section>
@@ -230,5 +269,6 @@
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
 <script src="js/chat.js"></script>
+<script src="js/reservar.js"></script>
 </body>
 </html>

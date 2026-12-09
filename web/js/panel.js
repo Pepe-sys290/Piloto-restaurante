@@ -56,13 +56,14 @@
     d.recientes.forEach(function (r) { st.seen[r.id] = r.actualizada; });
     if (!prev || silent) return;
     d.recientes.forEach(function (r) {
-      if (prev[r.id] === r.actualizada || r.origen !== "agente") return;
+      if (prev[r.id] === r.actualizada || (r.origen !== "agente" && r.origen !== "formulario")) return;
       st.fresh[r.id] = 1;
       var cuando = dayName(r.fecha, { weekday: "short", day: "numeric", month: "short" }) + " " + r.hora;
+      var form = r.origen === "formulario", quien = form ? " desde el formulario web" : " del agente";
       var txt = !(r.id in prev) && r.creada === r.actualizada
-        ? (r.estado === "pendiente" ? "Solicitud de grupo" : "Nueva reserva") + " del agente: " + r.nombre + ", " + r.comensales + " pers. · " + cuando
+        ? (r.estado === "pendiente" ? "Solicitud de grupo" : "Nueva reserva") + quien + ": " + r.nombre + ", " + r.comensales + " pers. · " + cuando
         : (r.estado === "cancelada" ? "El agente ha cancelado: " : "El agente ha modificado: ") + r.nombre + " · " + cuando;
-      toast("🤖 " + txt, "agent");
+      toast((form ? "📝 " : "🤖 ") + txt, "agent");
     });
   }
   setInterval(function () { if (pin && !$("#app").hidden && !$("#resDlg").open && !document.hidden) load(); }, 8000);
@@ -161,7 +162,7 @@
       '<div class="time">' + r.hora + "</div>" +
       '<div><div class="who">' + esc(r.nombre) + "<small>" + r.comensales + " pers.</small></div>" +
       '<div class="line"><span>🪑 ' + esc(mesas) + (r.zona ? " · " + esc(r.zona) : "") + "</span>" + (r.telefono ? "<span>📞 " + esc(r.telefono) + "</span>" : "") + "<span>" + esc(r.codigo) + "</span></div></div>" +
-      '<div class="tags"><span class="tag ' + r.estado + '">' + ESTADO[r.estado] + "</span>" + (r.origen === "agente" ? '<span class="tag agente">' + (r.canal === "whatsapp" ? "💬 WhatsApp" : r.canal === "telefono" ? "📞 Teléfono" : "🤖 Agente web") + "</span>" : '<span class="tag">✍️ Manual</span>') + quick + "</div>" +
+      '<div class="tags"><span class="tag ' + r.estado + '">' + ESTADO[r.estado] + "</span>" + (r.origen === "agente" ? '<span class="tag agente">' + (r.canal === "whatsapp" ? "💬 WhatsApp" : r.canal === "telefono" ? "📞 Teléfono" : "🤖 Agente web") + "</span>" : r.origen === "formulario" ? '<span class="tag agente">📝 Formulario web</span>' : '<span class="tag">✍️ Manual</span>') + quick + "</div>" +
       (r.observaciones ? '<div class="obs' + (ALG.test(r.observaciones) ? " alg" : "") + '">💬 ' + esc(r.observaciones) + "</div>" : "") +
       (r.notasInternas ? '<div class="obs">📝 ' + esc(r.notasInternas) + "</div>" : "") + "</div>";
   }
@@ -223,7 +224,7 @@
     var d = st.data;
     F.reset(); $("#resWarn").hidden = true; $("#resErr").hidden = true;
     $("#resTitle").textContent = r ? "Reserva " + r.codigo : "Nueva reserva";
-    $("#resMeta").textContent = r ? (r.origen === "agente" ? (r.canal === "whatsapp" ? "💬 Creada por el agente en WhatsApp" : r.canal === "telefono" ? "📞 Creada por el agente telefónico" : "🤖 Creada por el agente en la web") : "✍️ Creada a mano") + " el " + new Date(r.creada).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) +
+    $("#resMeta").textContent = r ? (r.origen === "agente" ? (r.canal === "whatsapp" ? "💬 Creada por el agente en WhatsApp" : r.canal === "telefono" ? "📞 Creada por el agente telefónico" : "🤖 Creada por el agente en la web") : r.origen === "formulario" ? "📝 Creada desde el formulario de la web" : "✍️ Creada a mano") + " el " + new Date(r.creada).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) +
       (r.actualizada !== r.creada ? " · última modificación " + new Date(r.actualizada).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "") : "Reserva tomada por teléfono, en persona o por otro canal.";
     $("select[name=zona]", F).innerHTML = '<option value="">Cualquiera</option>' + d.zonas.map(function (z) { return '<option value="' + esc(z) + '">' + esc(z) + "</option>"; }).join("");
     var v = r || { fecha: d.fecha < d.hoy ? d.hoy : d.fecha, hora: "", comensales: 2, nombre: "", telefono: "", estado: "confirmada", zona: "", observaciones: "", notasInternas: "", mesas: [] };

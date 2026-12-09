@@ -67,6 +67,15 @@ function hoursWarning(b) {
   return null;
 }
 
+/* ---------- Límite de envíos del formulario público (por IP) ---------- */
+const hits = new Map();
+function rateOk(req) {
+  const ip = String(req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+  const now = Date.now(), l = (hits.get(ip) || []).filter((t) => now - t < 10 * 60e3);
+  l.push(now); hits.set(ip, l);
+  return l.length <= 8;
+}
+
 /* ---------- API ---------- */
 async function api(req, res, url) {
   const p = url.pathname, m = req.method;
@@ -82,6 +91,42 @@ async function api(req, res, url) {
       if (e instanceof Anthropic.RateLimitError || e?.status === 429) return send(res, 503, { error: "Hay mucha demanda ahora mismo. Prueba en unos segundos." });
       return send(res, 502, { error: "El asistente no está disponible ahora mismo. Inténtalo de nuevo o llámanos." });
     }
+  }
+
+  /* ---------- Formulario de reserva de la web (público) ---------- */
+  if (p === "/api/disponibilidad" && m === "GET") {
+    const q = url.searchParams, fecha = q.get("fecha"), n = parseInt(q.get("comensales"), 10) || 2, zona = q.get("zona") || null;
+    if (!S.isDate(fecha)) return send(res, 400, { error: "Fecha no válida" });
+    const max = S.load().ajustes.maxComensalesAgente, grupo = n > max;
+    const horas = S.seatingTimes(fecha).map((h) => {
+      // en grupos grandes no se asigna mesa: solo se comprueba que la hora sea válida y futura
+      const c = grupo ? S.checkSlot(fecha, h, 1, null) : S.checkSlot(fecha, h, n, zona);
+      return { hora: h, libre: c.ok };
+    });
+    return send(res, 200, { fecha, dia: S.fmtDate(fecha), cerrado: !S.windowsFor(fecha).length, horas, zonas: S.zones(), grupo, maxComensales: max });
+  }
+
+  if (p === "/api/reservar" && m === "POST") {
+    if (!rateOk(req)) return send(res, 429, { error: "Demasiados intentos. Prueba en unos minutos o llámanos." });
+    const b = await body(req);
+    if (b.web) return send(res, 200, { ok: true }); // campo trampa para bots: se ignora en silencio
+    const fecha = String(b.fecha || ""), hora = String(b.hora || ""), n = parseInt(b.comensales, 10), zona = b.zona || null;
+    const nombre = String(b.nombre || "").trim().slice(0, 80), telefono = String(b.telefono || "").trim().slice(0, 20), observaciones = String(b.observaciones || "").trim().slice(0, 500);
+    if (!S.isDate(fecha) || !S.isTime(hora) || !(n >= 1 && n <= 200)) return send(res, 400, { error: "Elige fecha, hora y número de personas." });
+    if (!S.validName(nombre)) return send(res, 400, { error: "Escribe tu nombre y al menos un apellido." });
+    if (!S.validPhone(telefono)) return send(res, 400, { error: "Escribe un teléfono de contacto válido (9 dígitos o más)." });
+    if (!b.privacidad) return send(res, 400, { error: "Tienes que aceptar la política de privacidad." });
+    const max = S.load().ajustes.maxComensalesAgente;
+    if (n > max) {
+      const v = S.checkSlot(fecha, hora, 1, null);
+      if (!v.ok && v.motivo !== "sin_mesa_libre") return send(res, 409, { error: "Esa fecha u hora no está disponible para reservar. Elige otra." });
+      const r = S.createReservation({ fecha, hora, comensales: n, nombre, telefono, observaciones, zona, estado: "pendiente", origen: "formulario", canal: "web", mesas: [] });
+      return send(res, 201, { ok: true, pendiente: true, reserva: { fecha: r.fecha, dia: S.fmtDate(r.fecha), hora: r.hora, comensales: r.comensales, nombre: r.nombre } });
+    }
+    const c = S.checkSlot(fecha, hora, n, zona);
+    if (!c.ok) return send(res, 409, { error: c.motivo === "sin_mesa_libre" ? "Vaya, esa hora se acaba de ocupar. Elige otra, por favor." : "Esa fecha u hora no está disponible. Elige otra.", motivo: c.motivo });
+    const r = S.createReservation({ fecha, hora, comensales: n, nombre, telefono, observaciones, zona: c.asignacion.zona, mesas: c.asignacion.mesas, origen: "formulario", canal: "web" });
+    return send(res, 201, { ok: true, reserva: { fecha: r.fecha, dia: S.fmtDate(r.fecha), hora: r.hora, comensales: r.comensales, nombre: r.nombre, zona: r.zona, observaciones: r.observaciones } });
   }
 
   if (!p.startsWith("/api/panel/")) return send(res, 404, { error: "No existe" });

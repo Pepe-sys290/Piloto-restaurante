@@ -80,7 +80,7 @@
 
   /* ---------- Mapa y cookies ---------- */
   var mapUrl = "https://www.google.com/maps?q=" + encodeURIComponent(S.mapQuery) + "&output=embed";
-  function loadMap() { $("#mapBox").innerHTML = '<iframe title="Mapa / Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + mapUrl + '"></iframe>'; }
+  function loadMap() { $("#mapBox").classList.add("loaded"); $("#mapBox").innerHTML = '<iframe title="Mapa / Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + mapUrl + '"></iframe>'; }
   $("#loadMap").onclick = loadMap;
   function cookieGet() { try { return localStorage.getItem("cookies"); } catch (e) { return null; } }
   function cookieSet(v) { try { localStorage.setItem("cookies", v); } catch (e) {} $("#cookieBar").hidden = true; if (v === "yes") loadMap(); }
